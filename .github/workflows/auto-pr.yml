@@ -20,6 +20,9 @@ on:
   repository_dispatch:
     types: [jfrog-auto-pr]
 permissions:
+  
+  id-token: write
+  contents: read
   pull-requests: write
   contents: write
 jobs:
