@@ -24,10 +24,7 @@ jobs:
         with:
           fetch-depth: 0 # Ensures full .git metadata is available for JFrog CLI
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+
 
       - name: Set up JFrog CLI
         uses: jfrog/setup-jfrog-cli@v4
