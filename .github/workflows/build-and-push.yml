@@ -53,17 +53,15 @@ jobs:
             --build-name="${{ env.BUILD_NAME }}" \
             --build-number="${{ env.BUILD_NUMBER }}"
 
-      # Step 5: Build and push the Docker image via JFrog CLI
-      - name: Login, build, and push Docker image via JFrog CLI
+     # Step 5: Build and push the Docker image via JFrog CLI
+      - name: Build and push Docker image via JFrog CLI
         run: |
-          echo "${{ secrets.JF_ACCESS_TOKEN }}" | docker login "${{ env.JF_REGISTRY }}" -u "${{ secrets.JF_USER }}" --password-stdin
           IMAGE_TAG="${{ env.JF_REGISTRY }}/${{ env.DOCKER_REPO }}/${{ env.IMAGE_NAME }}:${{ github.run_number }}"
 
           docker build -t "$IMAGE_TAG" .
 
-          jf docker push "$IMAGE_TAG" \
-            --build-name="${{ env.BUILD_NAME }}" \
-            --build-number="${{ env.BUILD_NUMBER }}"
+          jf docker push "$IMAGE_TAG" --build-name="${{ env.BUILD_NAME }}" --build-number="${{ env.BUILD_NUMBER }}"
+
 
           # Explicitly stamp VCS properties on the Docker manifest folder in Artifactory
           # so Xray Auto-PR always maps the scanned image tag back to this repo/branch/commit
